@@ -68,6 +68,7 @@ const resolvers = {
 const server = new ApolloServer({ typeDefs, resolvers });
 
 const { url } = await startStandaloneServer(server, {
+  //   context: async ({ req }) => ({ token: req.headers.token }),
   listen: { port: 4000 },
 });
 
