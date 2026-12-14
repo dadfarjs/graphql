@@ -15,7 +15,7 @@ const users = [
     isMarried: false,
   },
   {
-    id: "32",
+    id: "3",
     name: "Alice Johnson",
     age: 28,
     isMarried: false,
@@ -47,7 +47,7 @@ const resolvers = {
     },
     getUserById: (parent, args) => {
       const id = args.id;
-      return users.find((user) => user.id === id) ?? [];
+      return users.find((user) => user.id === id) ?? {};
     },
   },
   Mutation: {

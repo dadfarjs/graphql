@@ -16,15 +16,28 @@ query GetUsers {
   }
 }
 `
+const GET_USER_BY_ID = gql`
+query GetUserById($id: ID!) {
+  getUserById(id: $id) {
+    id
+    name
+    age
+    isMarried
+  }
+}
+`
 
 function App() {
-  const {data, error, loading} = useQuery(GET_USERS)
+  const {data: getUsersData, error: getUsersError, loading: getUserLoading} = useQuery(GET_USERS)
+  const {data: getUserByIdData, error: getUserByIdError, loading: getUserByIdLoading} = useQuery(
+    GET_USER_BY_ID, {variables: {id: '2'}})
   const [count, setCount] = useState(0)
 
 
-  if (loading) return <p>Data loading...</p>
+  if (getUserLoading) return <p>Data loading...</p>
 
-  if(error) return <p>Error: {error.message}</p>
+  if(getUsersError) return <p>Error: {getUsersError.message}</p>
+  if(getUserByIdError) return <p>Error Id: {getUserByIdError.message}</p>
 
 
   return (
@@ -57,8 +70,15 @@ function App() {
           <svg className="icon" role="presentation" aria-hidden="true">
             <use href="/icons.svg#documentation-icon"></use>
           </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
+          <h2>User</h2>
+          <div>
+          {
+            getUserByIdLoading ? (<p>Loading user</p>): (<>
+            <p>{getUserByIdData?.getUserById?.name}</p>
+            <p>{getUserByIdData?.getUserById?.age}</p>
+            </>)
+          }
+          </div>
           <ul>
             <li>
               <a href="https://vite.dev/" target="_blank">
@@ -77,9 +97,9 @@ function App() {
         <div id="social">
       <h1>Users</h1>
       <div>
-        {data?.getUsers?.map((user)=> {
+        {getUsersData?.getUsers?.map((user, key)=> {
           return (
-            <div>
+            <div key={key}>
               <p>Name: {user.name}</p>
               <p>Age: {user.age}</p>
               <p>Is this user married: {user.isMarried ? 'Yes' : 'No'}</p>
